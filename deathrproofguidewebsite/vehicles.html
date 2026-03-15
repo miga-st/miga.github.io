@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Vehicles Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+        }
+        
+        /* HEADER CORREGIDO - EMOJI SIN GRADIENTE */
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        /* SOLO el texto tiene gradiente */
+        .hero-small h1 .text-gradient {
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        /* El emoji se mantiene 100% original */
+        .hero-small h1 .emoji {
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: initial !important;
+            background-clip: unset !important;
+            color: inherit !important;
+            display: inline-block;
+            font-size: inherit;
+            line-height: 1;
+        }
+
+        .hero-small p {
+            font-size: 1.2rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* NAVEGACIÓN */
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #ff4444;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #ff4444;
+        }
+        
+        /* MAIN */
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .rule-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff4444;
+        }
+        .rule-card p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        /* GRID DE VEHÍCULOS */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .vehicle-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid #ff4444;
+            transition: transform 0.3s ease;
+        }
+        .vehicle-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+        
+        .vehicle-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff4444;
+        }
+        .vehicle-emoji {
+            font-size: 2.5rem;
+        }
+        .vehicle-header h3 {
+            color: #ff4444;
+            font-size: 1.8rem;
+        }
+        
+        .repair-info {
+            background: rgba(255,68,68,0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .location-badge {
+            background: rgba(255,68,68,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+            display: inline-block;
+            margin: 0.3rem;
+        }
+        
+        /* CODELOCK STEPS */
+        .codelock-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .step-item {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #ff4444;
+            text-align: center;
+        }
+        .step-number {
+            background: #ff4444;
+            color: black;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem auto;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-small h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER CORREGIDO - EMOJI SIN GRADIENTE -->
+    <div class="hero-small">
+        <h1> 
+            <span class="emoji">🚁</span>
+            <span class="text-gradient">VEHICLES GUIDE</span>
+        </h1>
+        <p>DEATHPROOF - Helicopters & Cars</p>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item active">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+        <h1 class="section-title">🚁 VEHICLES GUIDE - DEATHPROOF</h1>
+
+        <!-- GENERAL TIPS -->
+        <div class="info-card">
+            <h2>💡 GENERAL TIPS</h2>
+            <div class="rule-card">
+                <p><span class="highlight">🪢 Camouflage Net:</span> It is recommended to use a camouflage net for protection of your vehicles.</p>
+            </div>
+            <div class="rule-card">
+                <p><span class="highlight">🫸 Pushing/Flipping:</span> Vehicles can be pushed or flipped without tools. No need for tow truck!</p>
+            </div>
+        </div>
+
+        <!-- REPAIR TOOLS -->
+        <div class="info-card">
+            <h2>🔧 REPAIR TOOLS</h2>
+            <div class="vehicles-grid">
+                <div class="vehicle-item">
+                    <div class="vehicle-header">
+                        <div class="vehicle-emoji">🚁</div>
+                        <h3>Helicopters</h3>
+                    </div>
+                    <div class="repair-info">
+                        <p><span class="highlight">🔧 Repair with:</span> Red Wrench</p>
+                    </div>
+                </div>
+                <div class="vehicle-item">
+                    <div class="vehicle-header">
+                        <div class="vehicle-emoji">🚗</div>
+                        <h3>Cars</h3>
+                    </div>
+                    <div class="repair-info">
+                        <p><span class="highlight">🔥 Repair with:</span> Blowtorch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HELICOPTER SPAWN POINTS -->
+        <div class="info-card">
+            <h2>🚁 HELICOPTER SPAWN POINTS</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 2rem 0;">
+                <span class="location-badge">SKAT</span>
+                <span class="location-badge">Bering</span>
+                <span class="location-badge">Phoenix</span>
+                <span class="location-badge">Airfield</span>
+                <span class="location-badge">Tara Island</span>
+                <span class="location-badge">Athena Research Institute</span>
+            </div>
+        </div>
+
+        <!-- VEHICLE CODELOCK GUIDE -->
+        <div class="info-card">
+            <h2>🔑 VEHICLE CODELOCK GUIDE</h2>
+            <div class="codelock-steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3 style="color: #ff4444;">Attach Codelock</h3>
+                    <p>Take <span class="highlight">CodeLock in hands</span> and aim on vehicle to attach it.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3 style="color: #ff4444;">Manage Lock</h3>
+                    <p>Use <span class="highlight">"Manage Lock"</span> action to remove or change your own code.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3 style="color: #ff4444;">Lockpicking</h3>
+                    <p>Use <span class="highlight">Crowbar or Lockpick</span> to lockpick someone's codelock.</p>
+                    <p style="margin-top: 0.5rem; color: #ff8888;">⚠️ Chance isn't 100%!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BACK BUTTON -->
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a> | <a href="#">Staff</a></p>
+    </footer>
+</body>
+</html>

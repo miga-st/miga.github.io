@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - DayZ Server</title>
+    <style>
+        /* GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* HERO HEADER WITH EFFECT-I PUT IT AWAY BECAUSE IT LOOKS SHIT U CAN PUT THE URL IN URL('YOURE URL')-MIGA */
+        .page-header {
+            background: linear-gradient(rgba(59, 6, 6, 0.2), rgba(59, 6, 6, 0.2)), url('');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ff4444;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #ff4444;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,68,68,0.3);
+            border-color: #fff;
+        }
+
+        /* ESTILO PARA EL BOTÓN ACTIVO (ROJITO) */
+        .nav-item.active {
+            background: #ff4444;
+            border-color: #fff;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* WELCOME SECTION */
+        .welcome-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,68,68,0.3);
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ff4444;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* SECTIONS CARDS */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .section-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,68,68,0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,68,68,0.15);
+            border-color: #ff4444;
+            box-shadow: 0 10px 30px rgba(255,68,68,0.2);
+        }
+
+        .card-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        .section-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #ff4444;
+        }
+
+        .section-card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* SERVER INFO BADGES */
+        .server-badge {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            font-weight: bold;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            margin: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        footer a {
+            color: #ff4444;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1> 🏠 HOME </h1>
+        <p></p>
+        <div style="margin-top: 1rem;">
+        </div>
+    </div>
+
+    <!-- NAVIGATION MENU -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item active">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- WELCOME SECTION -->
+        <div class="welcome-section">
+            <h2>🔥 WELCOME TO DEATHPROOF GUIDES 🔥</h2>
+            <p>Here you will find all the important information you need to play on the server. This guide explains the main systems, features, and mechanics available in the server.
+
+In this guide you can learn about:
+
+🏠 BASEBUILDING – How to build  your base.
+
+💣 RAID – Raid rules and how base raiding works.
+
+📦 LOOT CRATES – Special crates with valuable rewards.
+
+☢️ BUNKER – Dangerous high-loot  to explore.
+
+🚁 VEHICLES – Information about vehicles and how to get them.
+
+📢 EVENTS – Server events and special activities.
+
+🌑 A3 & LANTIA – Custom weapons, special gear, and unique server content.
+
+🤝 PARTY / TERRITORY – Team systems and territory mechanics.</p>
+
+        </div>
+
+        <!-- SECTIONS CARDS -->
+        <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #ff4444; text-align: center;">📋 DEATHPROOF SECTIONS</h2>
+        
+        <div class="sections-grid">
+            <!-- Basebuilding Card -->
+            <a href="basebuilding.html" class="section-card">
+                <div class="card-emoji">🏗️</div>
+                <h3>BASEBUILDING</h3>
+                <p>Learn how to build secure bases, materials needed, and best defensive strategies on DEATHPROOF.</p>
+            </a>
+
+            <!-- Raid Card -->
+            <a href="raid.html" class="section-card">
+                <div class="card-emoji">💣</div>
+                <h3>RAID</h3>
+                <p>Raid techniques, required tools, and tips to penetrate enemy bases in our server.</p>
+            </a>
+
+            <!-- Loot Crates Card -->
+            <a href="loot-crates.html" class="section-card">
+                <div class="card-emoji">📦</div>
+                <h3>LOOT CRATES</h3>
+                <p>Locations of special crates, respawn times, and best loot routes on DEATHPROOF.</p>
+            </a>
+
+            <!-- Bunker Card -->
+            <a href="bunker.html" class="section-card">
+                <div class="card-emoji">☢️</div>
+                <h3>BUNKER</h3>
+                <p>Access codes, maps, and strategies to survive the most dangerous bunkers.</p>
+            </a>
+
+            <!-- Vehicles Card -->
+            <a href="vehicles.html" class="section-card">
+                <div class="card-emoji">🚁</div>
+                <h3>VEHICLES</h3>
+                <p>Spawn points, repair parts, and maintenance guide for all vehicles.</p>
+            </a>
+
+            <!-- Events Card -->
+            <a href="events.html" class="section-card">
+                <div class="card-emoji">📢</div>
+                <h3>EVENTS</h3>
+                <p>Schedule, rules, and rewards for our special server events at DEATHPROOF.</p>
+            </a>
+
+            <!-- Party/Territory Card -->
+            <a href="party-territory.html" class="section-card">
+                <div class="card-emoji">🤝</div>
+                <h3>PARTY/TERRITORY</h3>
+                <p>How to create parties, claim territories, and group benefits in DEATHPROOF.</p>
+            </a>
+        </div>
+
+        <!-- SERVER INFO SECTION -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div style="background: rgba(255,68,68,0.1); border-radius: 10px; padding: 1.5rem; border-left: 4px solid #ff4444;">
+                <h3 style="color: #ff4444; margin-bottom: 0.5rem;">📊 SERVER STATUS</h3>
+                <p>• </p>
+                <p>• </p>
+                <p>• </p>
+                <p>• </p>
+            </div>
+            
+            <div style="background: rgba(255,68,68,0.1); border-radius: 10px; padding: 1.5rem; border-left: 4px solid #ff4444;">
+                <h3 style="color: #ff4444; margin-bottom: 0.5rem;">🔗 DEATHPROOF LINKS</h3>
+                <p><a href="https://discord.gg/AMqgKNDE5a" style="color: #ff4444;">💬 Discord</a></p>
+                <p><a href="#" style="color: #ff4444;">🎁 Donate / Supporter</a></p>
+            </div>
+            
+            <div style="background: rgba(255,68,68,0.1); border-radius: 10px; padding: 1.5rem; border-left: 4px solid #ff4444;">
+                <h3 style="color: #ff4444; margin-bottom: 0.5rem;">⚠️ LAST UPDATES</h3>
+                <p>• </p>
+                <p>• </p>
+                <p>• </p>
+                <p>• </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p>
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Contact</a> | 
+            <a href="#">Staff</a>
+        </p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>

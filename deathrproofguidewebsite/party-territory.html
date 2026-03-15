@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Party & Territory Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+        }
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #ff4444;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #ff4444;
+        }
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-card h3 {
+            color: #ff8888;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+        .rule-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff4444;
+        }
+        .rule-card p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        /* GRID DE SECCIONES */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .section-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid #ff4444;
+        }
+        .section-card h3 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* PASOS NUMERADOS */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .step-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 1px solid #ff4444;
+        }
+        .step-number {
+            background: #ff4444;
+            color: black;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-content p {
+            margin: 0.2rem 0;
+        }
+        
+        /* PERMISSION CHECKBOXES */
+        .permissions-box {
+            background: rgba(255,68,68,0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+        .permission-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.3rem 0;
+        }
+        .permission-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ff4444;
+            background: transparent;
+            display: inline-block;
+        }
+        
+        /* COOLDOWN BANNER */
+        .cooldown-banner {
+            background: rgba(255,68,68,0.2);
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .cooldown-banner p {
+            font-size: 1.3rem;
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        /* BOTONES */
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-small h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; justify-content: center; }
+            .step-item { flex-direction: column; align-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-small">
+        <h1> PARTY & TERRITORY</h1>
+        <p>DEATHPROOF - Group Management Guide</p>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item active">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+        <h1 class="section-title">🤝 PARTY & TERRITORY - DEATHPROOF</h1>
+
+        <!-- QUICK ACCESS -->
+        <div class="sections-grid">
+            <div class="section-card">
+                <h3>🤝 PARTY</h3>
+                <p style="text-align: center; margin-bottom: 1rem;">Press <span class="highlight">[P]</span> to open Party/Territory Manager</p>
+                <div style="text-align: center;">
+                    <a href="#party" style="color: #ff4444;">↓ Jump to Party Guide ↓</a>
+                </div>
+            </div>
+            
+            <div class="section-card">
+                <h3>🚩 TERRITORY</h3>
+                <p style="text-align: center; margin-bottom: 1rem;">Place Flagpole Kit <span class="highlight">(3 short sticks + rope)</span></p>
+                <div style="text-align: center;">
+                    <a href="#territory" style="color: #ff4444;">↓ Jump to Territory Guide ↓</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PARTY SECTION -->
+        <div id="party" class="info-card">
+            <h2><span class="emoji">🤝</span> PARTY SYSTEM</h2>
+            
+            <div class="rule-card">
+                <p>Press <span class="highlight">[P]</span> to open Party/Territory Manager</p>
+            </div>
+
+            <h3>🎯 Creating a Party</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Open <span class="highlight">Party Manager</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Enter <span class="highlight">Name</span> and <span class="highlight">Tag</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Press <span class="highlight">Accept</span></p>
+                        <p>Your tag will be visible at <span class="highlight">Chat</span> and <span class="highlight">KillFeed</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>👥 Inviting Players</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Open <span class="highlight">Party Manager</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Enter player's <span class="highlight">ID</span> into Invite Member searchbar</p>
+                        <p><span class="highlight">(not name)</span> - Usually first 4 digits are enough to find user</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Click on user that appears and <span class="highlight">confirm invitation</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📨 Accepting an Invite</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Open <span class="highlight">Party Manager</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Click on <span class="highlight">Party Invites</span> section</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Click on username and <span class="highlight">Accept Invite</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>⚙️ Party Permissions</h3>
+            <div class="rule-card">
+                <p>Party leader may set permissions for other Party members:</p>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Open <span class="highlight">Party Manager</span></li>
+                    <li>Select needed player</li>
+                    <li>Put checkboxes for:</li>
+                </ol>
+                <div class="permissions-box">
+                    <div class="permission-row"><span class="permission-checkbox"></span> Edit Members</div>
+                    <div class="permission-row"><span class="permission-checkbox"></span> Delete party</div>
+                    <div class="permission-row"><span class="permission-checkbox"></span> Kick members</div>
+                    <div class="permission-row"><span class="permission-checkbox"></span> Invite Members</div>
+                </div>
+                <p style="margin-top: 0.5rem;">Press <span class="highlight">Save Permissions</span> to confirm.</p>
+            </div>
+
+            <div class="cooldown-banner">
+                <p>⏰ LEAVING COOLDOWN ⏰</p>
+                <p>Leaving party or territory gives you <span class="highlight">4 hours cooldown</span> before you can accept new invite.</p>
+            </div>
+        </div>
+
+        <!-- TERRITORY SECTION -->
+        <div id="territory" class="info-card">
+            <h2><span class="emoji">🚩</span> TERRITORY SYSTEM</h2>
+
+            <h3>🏴 Creating a Territory</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Place <span class="highlight">Flagpole Kit</span></p>
+                        <p>Craft: <span class="highlight">3 short sticks + rope</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Choose <span class="highlight">Flag</span> you like and press <span class="highlight">Create Territory</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Enter <span class="highlight">Territory Name</span> and press <span class="highlight">Create Territory</span> again</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <p><span class="highlight">Confirm</span> creating a territory</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <p>To open <span class="highlight">Territory Manager</span> you need to be in your flag's radius and press <span class="highlight">[P]</span>.</p>
+            </div>
+
+            <h3>👥 Inviting Players to Territory</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Open <span class="highlight">Territory Manager</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Enter player's <span class="highlight">ID</span> into Invite Member searchbar</p>
+                        <p><span class="highlight">(not name)</span> - Usually first 4 digits are enough to find user</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Click on user that appears and <span class="highlight">confirm invitation</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📨 Accepting a Territory Invite</h3>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <p>Open <span class="highlight">Territory Manager</span></p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <p>Click on <span class="highlight">Territory Invites</span> section</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <p>Click on username and <span class="highlight">Accept Invite</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>⭐ Territory Permissions (Moderator)</h3>
+            <div class="rule-card">
+                <p>Territory leader may set permissions for other Territory members:</p>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Open <span class="highlight">Territory Manager</span></li>
+                    <li>Select needed player</li>
+                    <li>Press <span class="highlight">Promote</span> button</li>
+                </ol>
+                <p style="margin-top: 1rem;">Promoted member becomes <span class="highlight">Moderator</span> and can:</p>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Invite Territory members</li>
+                    <li>Kick Territory members</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE TABLE -->
+        <div class="info-card">
+            <h2><span class="emoji">📋</span> QUICK REFERENCE</h2>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ff4444;">
+                        <th style="padding: 1rem; text-align: left;">Action</th>
+                        <th style="padding: 1rem; text-align: left;">Key / Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">Open Manager</td>
+                        <td style="padding: 1rem;"><span class="highlight">[P]</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">Party Creation</td>
+                        <td style="padding: 1rem;">Party Manager → Name/Tag → Accept</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">Territory Creation</td>
+                        <td style="padding: 1rem;">Flagpole Kit (3 sticks + rope)</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">Invite Player</td>
+                        <td style="padding: 1rem;">Use <span class="highlight">ID</span> (not name), first 4 digits</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem;">Leave Cooldown</td>
+                        <td style="padding: 1rem;"><span class="highlight">4 hours</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 2rem;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #ff4444;">
+                            <th style="padding: 1rem; text-align: left;">Role</th>
+                            <th style="padding: 1rem; text-align: left;">Permissions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">Party Leader</td>
+                            <td style="padding: 1rem;">Full control + can set permissions</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">Party Member</td>
+                            <td style="padding: 1rem;">Basic (varies by permissions)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">Territory Leader</td>
+                            <td style="padding: 1rem;">Full control + can promote</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;">Territory Moderator</td>
+                            <td style="padding: 1rem;">Can Invite/Kick members</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a> | <a href="#">Staff</a></p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>

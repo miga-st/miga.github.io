@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Events Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+        }
+        
+        /* HEADER CORREGIDO - EMOJI SIN GRADIENTE */
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .hero-small h1 .text-gradient {
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .hero-small h1 .emoji {
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: initial !important;
+            background-clip: unset !important;
+            color: inherit !important;
+            display: inline-block;
+            font-size: inherit;
+            line-height: 1;
+        }
+
+        .hero-small p {
+            font-size: 1.2rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #ff4444;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #ff4444;
+        }
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-card h3 {
+            color: #ff8888;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+        .rule-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff4444;
+        }
+        .rule-card p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        
+        /* GRID DE EVENTOS */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .event-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid #ff4444;
+            transition: transform 0.3s ease;
+        }
+        .event-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+        
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff4444;
+        }
+        .event-emoji {
+            font-size: 2.5rem;
+        }
+        .event-header h3 {
+            color: #ff4444;
+            font-size: 1.8rem;
+        }
+        
+        .event-requirement {
+            background: rgba(255,68,68,0.1);
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+        .event-timer {
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            text-align: center;
+            border: 1px solid #ff4444;
+        }
+        
+        /* GRID PARA LOOT - CON TOOLTIPS */
+        .loot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        
+        /* Tooltip container */
+        .loot-item {
+            background: rgba(0,0,0,0.3);
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ff4444;
+            font-size: 0.95rem;
+            position: relative;
+            cursor: help;
+            transition: all 0.2s ease;
+        }
+
+        .loot-item:hover {
+            background: rgba(255,68,68,0.2);
+            transform: scale(1.02);
+            border-color: #ff8888;
+            box-shadow: 0 0 15px rgba(255,68,68,0.3);
+        }
+
+        /* Tooltip text */
+        .loot-item .tooltip {
+            visibility: hidden;
+            width: 300px;
+            background: rgba(10, 10, 15, 0.98);
+            color: #fff;
+            text-align: left;
+            border-radius: 12px;
+            padding: 1.2rem;
+            position: absolute;
+            z-index: 1000;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #ff4444;
+            box-shadow: 0 0 40px rgba(255,68,68,0.4);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            pointer-events: none;
+        }
+
+        .loot-item .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: #ff4444 transparent transparent transparent;
+        }
+
+        .loot-item:hover .tooltip {
+            visibility: visible;
+        }
+
+        .tooltip-title {
+            color: #ff4444;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 0.5rem;
+        }
+
+        .tooltip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .tooltip-stat {
+            text-align: center;
+            padding: 0.5rem;
+            background: rgba(255,68,68,0.15);
+            border-radius: 8px;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .tooltip-stat .label {
+            color: #aaa;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tooltip-stat .value {
+            color: #ff4444;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .tooltip-desc {
+            margin-top: 0.8rem;
+            color: #ccc;
+            font-size: 0.85rem;
+            text-align: center;
+            font-style: italic;
+            border-top: 1px solid #333;
+            padding-top: 0.8rem;
+        }
+        
+        /* GRID PARA COMPONENTES PC */
+        .pc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .pc-component {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ff4444;
+        }
+        .pc-component .number {
+            background: #ff4444;
+            color: black;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* TIERS HDD */
+        .tiers-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .tier-badge {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .tier1 { background: #ffff00; color: black; }
+        .tier2 { background: #00ff00; color: black; }
+        .tier3 { background: #0000ff; color: white; }
+        .tier4 { background: #800080; color: white; }
+        .tier5 { background: #ff0000; color: white; }
+        
+        .warning-banner {
+            background: rgba(255,0,0,0.2);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .info-banner {
+            background: rgba(255,68,68,0.1);
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: #ff6666;
+            transform: translateX(-5px);
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: #ff4444;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-small h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; justify-content: center; }
+            .loot-item .tooltip {
+                width: 250px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-small">
+        <h1> 
+            <span class="emoji">📢</span>
+            <span class="text-gradient">EVENTS GUIDE</span>
+        </h1>
+        <p>DEATHPROOF - Server Events</p>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item active">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+        <h1 class="section-title">📢 EVENTS - DEATHPROOF</h1>
+
+        <!-- A3 and Lantia Section -->
+        <div class="info-card">
+            <h2>🌌 A3 & LANTIA</h2>
+            
+            <div class="info-banner">
+                <p>📺 We highly recommend to watch any YouTube guide on <span class="highlight">How to get to A3 and Lantia!</span></p>
+            </div>
+            
+            <div class="rule-card">
+                <p><span class="highlight">⏱️ Event Frequency:</span> EVRs occur up to once per hour.</p>
+                <p><span class="highlight">🎁 Loot appears:</span> at A3 and Lantia after A2 button press.</p>
+            </div>
+
+            <div class="events-grid">
+                <!-- A3 -->
+                <div class="event-item">
+                    <div class="event-header">
+                        <div class="event-emoji">🏛️</div>
+                        <h3>A3</h3>
+                    </div>
+                    <div class="event-requirement">
+                        <span class="highlight">Requires A2 button press</span>
+                    </div>
+                    
+                    <h4 style="color: #ff8888; margin: 1rem 0 0.5rem 0;">📦 Contents:</h4>
+                    <div class="loot-grid">
+                        <!-- PSG1 -->
+                        <div class="loot-item">
+                            🔫 PSG1 (.308)
+                            <div class="tooltip">
+                                <div class="tooltip-title">PSG1</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">110</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Precision semi-auto sniper. 1-shot unconscious.</div>
+                            </div>
+                        </div>
+
+                        <!-- XCEED -->
+                        <div class="loot-item">
+                            🔫 XCEED (.338)
+                            <div class="tooltip">
+                                <div class="tooltip-title">XCEED</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">145</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.338</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">5rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Ultra-long range bolt action. 1-shot kill chest.</div>
+                            </div>
+                        </div>
+
+                        <!-- Barett MRAD -->
+                        <div class="loot-item">
+                            🔫 Barett MRAD (.338)
+                            <div class="tooltip">
+                                <div class="tooltip-title">Barett MRAD</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">142</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.338</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">7rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Military-grade sniper. Exceptional accuracy.</div>
+                            </div>
+                        </div>
+
+                        <!-- M24A3 -->
+                        <div class="loot-item">
+                            🔫 M24A3 (.338)
+                            <div class="tooltip">
+                                <div class="tooltip-title">M24A3</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">140</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.338</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">5rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Classic military sniper. Reliable and powerful.</div>
+                            </div>
+                        </div>
+
+                        <!-- M98B -->
+                        <div class="loot-item">
+                            🔫 M98B (.338)
+                            <div class="tooltip">
+                                <div class="tooltip-title">M98B</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">143</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.338</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">5rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">High-end sniper rifle. Excellent bullet velocity.</div>
+                            </div>
+                        </div>
+
+                        <!-- SVU -->
+                        <div class="loot-item">
+                            🔫 SVU
+                            <div class="tooltip">
+                                <div class="tooltip-title">SVU</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">95</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">7.62x54R</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Bullpup SVD variant. Compact and deadly.</div>
+                            </div>
+                        </div>
+
+                        <!-- LAR (FAL) -->
+                        <div class="loot-item">
+                            🔫 LAR
+                            <div class="tooltip">
+                                <div class="tooltip-title">LAR</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">105</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">20rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Full/Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">"Right Arm of the Free World". Full auto capable.</div>
+                            </div>
+                        </div>
+
+                        <!-- M110 -->
+                        <div class="loot-item">
+                            🔫 M110 (.308)
+                            <div class="tooltip">
+                                <div class="tooltip-title">M110</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">108</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Designated marksman rifle. Very accurate.</div>
+                            </div>
+                        </div>
+
+                        <!-- Resto de items sin tooltip -->
+                        <div class="loot-item">🛡️ Tier 4 Armor</div>
+                        <div class="loot-item">💨 LEHS O2 Tank</div>
+                        <div class="loot-item">🔋 LEHS Battery</div>
+                        <div class="loot-item">📚 Magazines</div>
+                        <div class="loot-item">🎯 Ammo</div>
+                        <div class="loot-item">🔇 Suppressors</div>
+                        <div class="loot-item">💳 Zero-Point Access Card</div>
+                        <div class="loot-item">💾 T5 Hard Drive</div>
+                    </div>
+                </div>
+
+                <!-- Lantia -->
+                <div class="event-item">
+                    <div class="event-header">
+                        <div class="event-emoji">🚀</div>
+                        <h3>Lantia</h3>
+                    </div>
+                    <div class="event-requirement">
+                        <span class="highlight">Requires NAC Access Card and Lantia Pulsar Locator</span>
+                    </div>
+                    
+                    <h4 style="color: #ff8888; margin: 1rem 0 0.5rem 0;">📦 Contents:</h4>
+                    <div class="loot-grid">
+                        <!-- Gauss Rifle -->
+                        <div class="loot-item">
+                            ⚡ Gauss Rifle
+                            <div class="tooltip">
+                                <div class="tooltip-title">Gauss Rifle</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">6000</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">Gauss</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">3rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Instant kill, no bullet drop.</div>
+                            </div>
+                        </div>
+
+                        <!-- M82 -->
+                        <div class="loot-item">
+                            🔫 M82
+                            <div class="tooltip">
+                                <div class="tooltip-title">M82</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">820</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.50 BMG</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Semi-automatic anti-material rifle.</div>
+                            </div>
+                        </div>
+
+                        <!-- VSSK -->
+                        <div class="loot-item">
+                            🔫 VSSK
+                            <div class="tooltip">
+                                <div class="tooltip-title">VSSK</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">820</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.50 BMG</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">5rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Semi-automatic silenced sniper rifle.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AX-50 -->
+                        <div class="loot-item">
+                            🔫 AX-50
+                            <div class="tooltip">
+                                <div class="tooltip-title">AX-50</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">820</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.50 BMG</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Powerful bolt-action rifle.</div>
+                            </div>
+                        </div>
+
+                        <!-- CDX -->
+                        <div class="loot-item">
+                            🔫 CDX
+                            <div class="tooltip">
+                                <div class="tooltip-title">CDX</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">820</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.50 BMG</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">10rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Precision bolt-action sniper.</div>
+                            </div>
+                        </div>
+
+                        <!-- M200 -->
+                        <div class="loot-item">
+                            🔫 M200
+                            <div class="tooltip">
+                                <div class="tooltip-title">M200</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">650</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.408</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">7rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">CheyTac intervention. Extreme range.</div>
+                            </div>
+                        </div>
+
+                        <!-- ARTIFACT -->
+                        <div class="loot-item">
+                            🔫 ARTIFACT
+                            <div class="tooltip">
+                                <div class="tooltip-title">ARTIFACT</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">650</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.408</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">7rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Powerful bolt-action sniper.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- REMINGTON MSR -->
+                        <div class="loot-item">
+                            🔫 REMINGTON MSR
+                            <div class="tooltip">
+                                <div class="tooltip-title">REMINGTON MSR</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">650</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.408</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">5rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Bolt</span></div>
+                                </div>
+                                <div class="tooltip-desc">Fast and powerful sniper.</div>
+                            </div>
+                        </div>
+
+                        <!-- SCAR -->
+                        <div class="loot-item">
+                            🔫 SCAR
+                            <div class="tooltip">
+                                <div class="tooltip-title">SCAR-H</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">175</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">30-40rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Full/Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Automatic .308 gun, powerful.</div>
+                            </div>
+                        </div>
+                       
+                        <!-- L85A3 -->
+                        <div class="loot-item">
+                            🔫 L85A3
+                            <div class="tooltip">
+                                <div class="tooltip-title">L85A3</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">175</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">30rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Full/Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Automatic .308 gun, high RPM.</div>
+                            </div>
+                        </div>
+                       
+                        <!-- HK417 -->
+                        <div class="loot-item">
+                            🔫 HK417
+                            <div class="tooltip">
+                                <div class="tooltip-title">HK417</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">175</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">30rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Full/Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Automatic .308 gun, medium recoil.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- DSA58 -->
+                        <div class="loot-item">
+                            🔫 DSA58
+                            <div class="tooltip">
+                                <div class="tooltip-title">DSA58</div>
+                                <div class="tooltip-grid">
+                                    <div class="tooltip-stat"><span class="label">Damage</span><span class="value">175</span></div>
+                                    <div class="tooltip-stat"><span class="label">Caliber</span><span class="value">.308</span></div>
+                                    <div class="tooltip-stat"><span class="label">Mag</span><span class="value">30rnd</span></div>
+                                    <div class="tooltip-stat"><span class="label">Fire Rate</span><span class="value">Full/Semi</span></div>
+                                </div>
+                                <div class="tooltip-desc">Automatic .308 gun, stable.</div>
+                            </div>
+                        </div>
+                    
+                        <div class="loot-item">🛡️ T5 Armor</div>
+                        <div class="loot-item">📚 Magazines</div>
+                        <div class="loot-item">🎯 Ammo</div>
+                        <div class="loot-item">🔇 Suppressors</div>
+                        <div class="loot-item">💊 Medical Supplies</div>
+                    </div>
+                    
+                    <div class="event-timer" style="margin-top: 1rem;">
+                        <p>⚡ <span class="highlight">Gauss Rifle</span> requires Black Keycard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGULAR EVENTS GRID -->
+        <div class="info-card">
+            <h2>⏰ REGULAR EVENTS</h2>
+            <div class="events-grid">
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">📦</div><h3>Airdrop</h3></div>
+                    <div class="event-requirement"><span class="highlight">👥 20 players required</span></div>
+                    <div class="event-timer">⏱️ Spawns once per hour</div>
+                    <p>Supply drop with military loot and rare items.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">🚚</div><h3>Convoy/Helicrash</h3></div>
+                    <div class="event-requirement"><span class="highlight">👥 20 players required</span></div>
+                    <div class="event-timer">⏱️ Spawns every 30 minutes</div>
+                    <p>Military convoy or helicopter crash site with high-tier loot.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">📻</div><h3>Radio Event</h3></div>
+                    <div class="event-requirement"><span class="highlight">👥 25 players required</span></div>
+                    <div class="event-timer">⏱️ Spawns every 45 minutes</div>
+                    <p>If you have transmitter turned on (on any frequency) - you'll receive event coordinates.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">☢️</div><h3>Vault</h3></div>
+                    <div class="event-requirement"><span class="highlight">👥 40 players required</span></div>
+                    <p>Locked bunker at <span class="highlight">Athena Research Institute</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VAULT DETAILS -->
+        <div class="info-card">
+            <h2>☢️ VAULT DETAILS</h2>
+            <div class="rule-card">
+                <h3 style="color: #ff4444;">📍 Location: Athena Research Institute</h3>
+                <p style="margin-top: 1rem;"><span class="highlight">Required items:</span></p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🔌 Glow Plug</li>
+                    <li>⛽ Full canister of gas</li>
+                </ul>
+                <p style="margin-top: 1rem;"><span class="highlight">How it works:</span></p>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Turn generator on</li>
+                    <li>When it runs out of fuel (15 minutes) doors will open</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- KEY EVENTS -->
+        <div class="info-card">
+            <h2>🔑 KEY EVENTS</h2>
+            <div class="events-grid">
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">🔒</div><h3>Athena Locked Rooms</h3></div>
+                    <p>Requires the <span class="highlight">Athena Master Key</span> to open certain rooms at Athena Research Institute, Athena-2, Athena-3.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">📦</div><h3>Locked Containers</h3></div>
+                    <p>Requires the <span class="highlight">Red Container Key</span> to open containers at SKAT, Bering, Phoenix.</p>
+                </div>
+                <div class="event-item">
+                    <div class="event-header"><div class="event-emoji">🗺️</div><h3>Treasure Map</h3></div>
+                    <p>Find a paper map to reveal a stash location. Use shovel/pickaxe to dig it out. Use hatchet if stash is too close to the tree. ⏱️ 24 hours lifetime.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HDD DECRYPTION -->
+        <div class="info-card">
+            <h2>🖥️ HDD DECRYPTION - DETAILED GUIDE</h2>
+            <div class="rule-card">
+                <p>Build and power up a <span class="highlight">PC</span> to decrypt info from HDDs and find secret stash locations!</p>
+            </div>
+
+            <h3>🔧 What You Need to Find:</h3>
+            <div class="pc-grid">
+                <div class="pc-component"><span class="number">1</span> Monitor</div>
+                <div class="pc-component"><span class="number">2</span> Keyboard</div>
+                <div class="pc-component"><span class="number">3</span> Mouse</div>
+                <div class="pc-component"><span class="number">4</span> Motherboard</div>
+                <div class="pc-component"><span class="number">5</span> CPU</div>
+                <div class="pc-component"><span class="number">6</span> RAM</div>
+                <div class="pc-component"><span class="number">7</span> Boot HDD</div>
+                <div class="pc-component"><span class="number">8</span> Encrypted HDD</div>
+                <div class="pc-component"><span class="number">9</span> Main Block</div>
+            </div>
+
+            <h3>💾 Encrypted HDD Tiers:</h3>
+            <div class="tiers-container">
+                <span class="tier-badge tier1">🟡 Tier 1</span>
+                <span class="tier-badge tier2">🟢 Tier 2</span>
+                <span class="tier-badge tier3">🔵 Tier 3</span>
+                <span class="tier-badge tier4">🟣 Tier 4</span>
+                <span class="tier-badge tier5">🔴 Tier 5</span>
+            </div>
+
+            <h3>💻 How It Works:</h3>
+            <div class="rule-card">
+                <ol style="margin-left: 1.5rem;">
+                    <li>Insert <span class="highlight">all components</span> into the Main Block</li>
+                    <li>Connect a <span class="highlight">Car/Truck/Heli battery</span> with MetalWire to power it on 🔋</li>
+                    <li>Insert an <span class="highlight">Encrypted HDD</span> and start the PC</li>
+                    <li>Encryption will begin and will take time depending on <span class="highlight">HDD Tier Level</span></li>
+                    <li>When encryption completes, the PC will <span class="highlight">shut off automatically</span></li>
+                    <li>Turn it on again to reveal stash coordinates - it will place a <span class="highlight">marker on the map</span>! 📍</li>
+                </ol>
+            </div>
+
+            <h3>⚠️ Important Notice:</h3>
+            <div class="warning-banner">
+                <p>💀 <span class="highlight">Anyone can randomly find your stash!</span> 💀</p>
+                <p style="margin-top: 0.5rem;">🕒 <span class="highlight">Stashes despawn in 24 hours – hurry up!</span></p>
+                <p style="margin-top: 0.5rem;">Use shovel/pickaxe to dig it out.</p>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE TABLE -->
+        <div class="info-card">
+            <h2>📋 EVENT QUICK REFERENCE</h2>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ff4444;">
+                        <th style="padding: 1rem; text-align: left;">Event</th>
+                        <th style="padding: 1rem; text-align: left;">Players Required</th>
+                        <th style="padding: 1rem; text-align: left;">Spawn Timer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">📦 Airdrop</td>
+                        <td style="padding: 1rem;">20</td>
+                        <td style="padding: 1rem;">60 minutes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">🚚 Convoy/Helicrash</td>
+                        <td style="padding: 1rem;">20</td>
+                        <td style="padding: 1rem;">30 minutes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">📻 Radio Event</td>
+                        <td style="padding: 1rem;">25</td>
+                        <td style="padding: 1rem;">45 minutes</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">☢️ Vault</td>
+                        <td style="padding: 1rem;">40</td>
+                        <td style="padding: 1rem;">Generator dependent</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem;">🌌 A3/Lantia</td>
+                        <td style="padding: 1rem;">-</td>
+                        <td style="padding: 1rem;">Up to once per hour (EVRs)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 2rem;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #ff4444;">
+                            <th style="padding: 1rem; text-align: left;">HDD Tier</th>
+                            <th style="padding: 1rem; text-align: left;">Decryption Time</th>
+                            <th style="padding: 1rem; text-align: left;">Loot Quality</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">🟡 Tier 1</td>
+                            <td style="padding: 1rem;">Shortest</td>
+                            <td style="padding: 1rem;">Basic</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">🟢 Tier 2</td>
+                            <td style="padding: 1rem;">Short</td>
+                            <td style="padding: 1rem;">Common</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">🔵 Tier 3</td>
+                            <td style="padding: 1rem;">Medium</td>
+                            <td style="padding: 1rem;">Rare</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                            <td style="padding: 1rem;">🟣 Tier 4</td>
+                            <td style="padding: 1rem;">Long</td>
+                            <td style="padding: 1rem;">Very Rare</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;">🔴 Tier 5</td>
+                            <td style="padding: 1rem;">Longest</td>
+                            <td style="padding: 1rem;">Legendary</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a> | <a href="#">Staff</a></p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>

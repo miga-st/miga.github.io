@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Basebuilding Guide & Rules</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+        .hero-small p {
+            font-size: 1.2rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ff4444;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #ff4444;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,68,68,0.3);
+            border-color: #fff;
+        }
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+            backdrop-filter: blur(5px);
+        }
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-card h3 {
+            color: #ff8888;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+        .rule-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff4444;
+        }
+        .rule-card h4 {
+            color: #ff4444;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        .rule-card p, .rule-card li {
+            color: #ccc;
+            margin-bottom: 0.3rem;
+        }
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+        .warning-banner {
+            background: rgba(255,0,0,0.2);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .warning-banner p {
+            color: #ff4444;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .material-item {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #ff4444;
+        }
+        .material-item .amount {
+            color: #ff4444;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+        .back-button:hover {
+            background: #ff6666;
+            transform: translateX(-5px);
+        }
+        .rule-list {
+            list-style: none;
+        }
+        .rule-list li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255,68,68,0.1);
+            border-radius: 8px;
+            border-left: 4px solid #ff4444;
+        }
+        .rule-list li strong {
+            color: #ff4444;
+        }
+        .no-build-zone {
+            background: repeating-linear-gradient(45deg, #ff4444, #ff4444 10px, #660000 10px, #660000 20px);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+            margin-top: 3rem;
+        }
+        footer p { color: #888; }
+        footer a { color: #ff4444; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .hero-small h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-small">
+        <h1> BASEBUILDING GUIDE & RULES
+        <span class="text-gradient"></span>
+
+
+
+        </h1>
+        
+        <p>DEATHPROOF - Build to survive</p>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item active">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+        <h1 class="section-title">🏗️ BASEBUILDING - DEATHPROOF</h1>
+
+        <!-- NO BUILD ZONES -->
+        <div class="info-card">
+            <h2>🚫 NO-BUILD ZONES</h2>
+            <div class="no-build-zone">
+                🛑 RED CIRCLES ON MAP ARE NO-BUILD ZONES 🛑
+            </div>
+            <p class="highlight" style="text-align: center; font-size: 1.2rem;">Building is strictly prohibited in all red zones marked on the map</p>
+        </div>
+
+        <!-- FLAGPOLE GUIDE -->
+        <div class="info-card">
+            <h2>🏴 FLAGPOLE GUIDE</h2>
+            
+            <div class="rule-card">
+                <h4>🎯 How to Start Building</h4>
+                <p>To start building, you need a <span class="highlight">flagpole</span>.</p>
+                <p><strong>Craft the kit:</strong> Short sticks + Rope</p>
+                <p><span class="highlight">You don't need flag or stones</span> - it will be ready to use on placing.</p>
+                <p>The installed flagpole registers you as the owner and gives you <span class="highlight">30m radius building zone</span>.</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>👥 Adding Members to Flag</h4>
+                <p>To add members to the flag:</p>
+                <ul>
+                    <li>Press <span class="highlight">P</span> to open Territory Manager</li>
+                    <li>Invite player using his <span class="highlight">ID (not name)</span></li>
+                </ul>
+                <p>If you want your territory member to be able to invite other players - you need to rank them as <span class="highlight">Moderator</span> in Territory Manager.</p>
+                <p><span class="highlight">Noone except flag members</span> can raise/lower flag, open codelocked doors, build or dismantle on your territory until flag is raised.</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>🗑️ How to Dismantle a Flagpole</h4>
+                <ol>
+                    <li>Lower the flag</li>
+                    <li>Choose action to <span class="highlight">Destroy flagpole</span></li>
+                </ol>
+                <p>You can only dismantle <span class="highlight">own or abandoned</span> flagpoles.</p>
+            </div>
+
+            <div class="warning-banner">
+                <p>⚠️ IMPORTANT: If the flag lowers completely (approximately 7 days), your base is considered <span class="highlight">ABANDONED</span> and can be dismantled from the outside.</p>
+                <p style="font-size: 1.5rem;">Raise your flag at least 2 times per week!</p>
+            </div>
+        </div>
+
+        <!-- BUILDING SYSTEM -->
+        <div class="info-card">
+            <h2>🔨 BUILDING SYSTEM</h2>
+            
+            <div class="rule-card">
+                <h4>⚒️ BaseBuildingPlus</h4>
+                <p>The server supports <span class="highlight">BaseBuildingPlus only</span>.</p>
+                <p>To start building, craft a <span class="highlight">workbench</span>:</p>
+                <p style="font-size: 1.2rem;">Building Book + 10 Planks</p>
+                <p>Add the <span class="highlight">book, nails, and planks</span> to the workbench to craft structures.</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>⏱️ Additional Tips</h4>
+                <ul>
+                    <li><span class="highlight">Unfinished structures (blueprints)</span> lifetime is <strong>15 minutes only</strong>. Finish them in time.</li>
+                    <li>You can use <span class="highlight">codelocked windows</span> as fast enters/exits until it doesn't violate rule 4.5.</li>
+                    <li><span class="highlight">Your door and frame tier should match</span>, otherwise it would take less C4 to raid it.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BASEBUILDING RULES -->
+        <div class="info-card">
+            <h2>📜 BASEBUILDING RULES</h2>
+            
+            <div class="rule-card">
+                <h4>4.1 One Base Per Group</h4>
+                <p><span class="highlight">One player or one group may have only one base.</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.2 Base Dimensions</h4>
+                <ul>
+                    <li><span class="highlight">Max height:</span> Controlled by script (approximately 15m from ground level)</li>
+                    <li><span class="highlight">Not recommended</span> to build on very inclined surface!</li>
+                    <li><span class="highlight">Base radius:</span> 30m around the flagpole</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.3 Codelocked Doors Limit</h4>
+                <p><span class="highlight">Maximal allowed number of codelocked doors in the base - 20</span> (this includes doors, gates and hatches)</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.4 No "Levitating" Bases</h4>
+                <p>It is prohibited to build "levitating" bases.</p>
+                <p><span class="highlight">No more than one square on perimeter from the base's foundation can be in the air.</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.5 Raider Movement</h4>
+                <p>Raiding your base should <span class="highlight">NOT</span> force raider to:</p>
+                <ul>
+                    <li>Fall, crawl, crouch-walk, swim, jump</li>
+                    <li>Use boost or climb vanilla ladder</li>
+                </ul>
+                <p><span class="highlight">Players should be able to move and use their weapons freely.</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.6 Base Accessibility</h4>
+                <p>It is prohibited to block the entrance to the base and/or access to loot and transport with walls, furniture, windows or vehicles.</p>
+                <p><span class="highlight">The base must have at least one entry point (accessible for raiding).</span></p>
+                <p><span class="highlight">Loot should not be in places inaccessible for raiding.</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.7 Raid Path</h4>
+                <p><span class="highlight">Raid path should not have any unfinished structures.</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>4.8 No "Peeks"</h4>
+                <p>Using any kind of <span class="highlight">"peeks" is prohibited</span>.</p>
+                <p>No small gaps, like:</p>
+                <ul>
+                    <li>Toe peeks</li>
+                    <li>Waist peeks</li>
+                    <li>Sniper peeks</li>
+                </ul>
+                <p><span class="highlight">This rule is related to only constructions built by player.</span></p>
+            </div>
+        </div>
+
+        <!-- SUMMARY TABLE -->
+        <div class="info-card">
+            <h2>📋 BASEBUILDING SUMMARY</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="border-bottom: 2px solid #ff4444;">
+                    <th style="padding: 1rem; text-align: left;">Rule</th>
+                    <th style="padding: 1rem; text-align: left;">Limit</th>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Bases per group</td>
+                    <td style="padding: 1rem;"><span class="highlight">1</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Base radius</td>
+                    <td style="padding: 1rem;"><span class="highlight">30m</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Max height</td>
+                    <td style="padding: 1rem;"><span class="highlight">~15m</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Codelocked doors</td>
+                    <td style="padding: 1rem;"><span class="highlight">20 max</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Blueprint lifetime</td>
+                    <td style="padding: 1rem;"><span class="highlight">15 minutes</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                    <td style="padding: 1rem;">Flag abandonment</td>
+                    <td style="padding: 1rem;"><span class="highlight">~7 days</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- QUICK CHECKLIST -->
+        <div class="info-card">
+            <h2>✅ BASEBUILDING CHECKLIST</h2>
+            <ul class="rule-list">
+                <li>🏴 <strong>Flagpole placed?</strong> (30m radius claimed)</li>
+                <li>👥 <strong>Team members invited?</strong> (Use ID, not name)</li>
+                <li>🔨 <strong>Workbench crafted?</strong> (Book + 10 planks)</li>
+                <li>📏 <strong>Height checked?</strong> (Max 15m from ground)</li>
+                <li>🚫 <strong>No-build zones avoided?</strong> (Red circles on map)</li>
+                <li>🚪 <strong>Door count under 20?</strong> (Including gates/hatches)</li>
+                <li>⚖️ <strong>Tiers matched?</strong> (Door and frame same tier)</li>
+                <li>🕐 <strong>Flag raised recently?</strong> (At least twice per week)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a> | <a href="#">Staff</a></p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>

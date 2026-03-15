@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Loot Crates Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+        }
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #ff4444;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: #ff4444;
+        }
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+        }
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .crate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .crate-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid #ff4444;
+            transition: transform 0.3s ease;
+        }
+        .crate-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255,68,68,0.3);
+        }
+        .crate-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ff4444;
+        }
+        .crate-emoji {
+            font-size: 3rem;
+        }
+        .crate-header h3 {
+            color: #ff4444;
+            font-size: 1.8rem;
+        }
+        .crate-key {
+            background: rgba(255,68,68,0.2);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #ff4444;
+        }
+        .crate-key p {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+        .crate-locations {
+            margin: 1rem 0;
+        }
+        .crate-locations h4 {
+            color: #ff8888;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        .crate-locations ul {
+            list-style: none;
+        }
+        .crate-locations li {
+            padding: 0.3rem 0;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .crate-locations li::before {
+            content: "📍";
+            color: #ff4444;
+        }
+        .location-badge {
+            background: rgba(255,68,68,0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #ff4444;
+            border: 1px solid #ff4444;
+            display: inline-block;
+            margin: 0.2rem;
+        }
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .tool-badge {
+            background: #ff4444;
+            color: black;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+        }
+        @media (max-width: 768px) {
+            .hero-small h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; align-items: center; }
+            .nav-item { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-small">
+        <h1> LOOT CRATES GUIDE</h1>
+        <p>DEATHPROOF - Find the best loot</p>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item active">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+        <h1 class="section-title">📦 LOOT CRATES - DEATHPROOF</h1>
+
+        <!-- GREEN MILITARY CHEST -->
+        <div class="info-card">
+            <h2><span class="emoji">🟢</span> GREEN MILITARY CHEST</h2>
+            
+            <div class="crate-grid">
+                <div class="crate-item">
+                    <div class="crate-header">
+                        <div class="crate-emoji">🟢</div>
+                        <h3>Green Military Chest</h3>
+                    </div>
+                    
+                    <div class="crate-key">
+                        <p><span class="highlight">🔑 Required:</span> Green Key</p>
+                    </div>
+                    
+                    <div class="crate-locations">
+                        <h4>📍 Locations:</h4>
+                        <ul>
+                            <li>TF Bering</li>
+                            <li>SKAT</li>
+                            <li>Phoenix</li>
+                            <li>BK-L01</li>
+                            <li>BK-L02</li>
+                            <li>Athena-2</li>
+                            <li>Tara Military Hospital</li>
+                            <li>Zero-Point Military</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="location-badge">TF Bering</span>
+                        <span class="location-badge">SKAT</span>
+                        <span class="location-badge">Phoenix</span>
+                        <span class="location-badge">BK-L01</span>
+                        <span class="location-badge">BK-L02</span>
+                        <span class="location-badge">Athena-2</span>
+                        <span class="location-badge">Tara Military Hospital</span>
+                        <span class="location-badge">Zero-Point Military</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLUE CHEST -->
+        <div class="info-card">
+            <h2><span class="emoji">🔵</span> BLUE CHEST</h2>
+            
+            <div class="crate-grid">
+                <div class="crate-item">
+                    <div class="crate-header">
+                        <div class="crate-emoji">🔵</div>
+                        <h3>Blue Chest</h3>
+                    </div>
+                    
+                    <div class="crate-key">
+                        <p><span class="highlight">🔑 Required:</span> Blue Keycard</p>
+                    </div>
+                    
+                    <div class="crate-locations">
+                        <h4>📍 Location:</h4>
+                        <ul>
+                            <li>Contaminated Zone</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <span class="location-badge">Contaminated Zone</span>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; background: rgba(255,0,0,0.2); padding: 0.5rem; border-radius: 8px;">
+                        <p class="highlight">⚠️ Gas protection required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAUSS GUN CHEST -->
+        <div class="info-card">
+            <h2><span class="emoji">⚫</span> GAUSS GUN CHEST</h2>
+            
+            <div class="crate-grid">
+                <div class="crate-item">
+                    <div class="crate-header">
+                        <div class="crate-emoji">⚡</div>
+                        <h3>Gauss Gun Chest</h3>
+                    </div>
+                    
+                    <div class="crate-key">
+                        <p><span class="highlight">🔑 Required:</span> Black Keycard</p>
+                    </div>
+                    
+                    <div class="crate-locations">
+                        <h4>📍 Location:</h4>
+                        <ul>
+                            <li>Special Gauss Weapon Locations</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 1rem;">
+                        <span class="location-badge">Gauss Locations</span>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; background: rgba(255,68,68,0.1); padding: 0.5rem; border-radius: 8px;">
+                        <p class="highlight">⚡ Contains Gauss Gun and rare loot</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARGO CRATE -->
+        <div class="info-card">
+            <h2><span class="emoji">📦</span> CARGO CRATE</h2>
+            
+            <div class="crate-grid">
+                <div class="crate-item">
+                    <div class="crate-header">
+                        <div class="crate-emoji">📦</div>
+                        <h3>Cargo Crate</h3>
+                    </div>
+                    
+                    <div class="crate-key">
+                        <p><span class="highlight">🔧 Can be opened with:</span></p>
+                        <div class="tools-list">
+                            <span class="tool-badge">Crowbar</span>
+                            <span class="tool-badge">Lockpick</span>
+                            <span class="tool-badge">Sledgehammer</span>
+                        </div>
+                    </div>
+                    
+                    <div class="crate-locations">
+                        <h4>📍 Locations:</h4>
+                        <ul>
+                            <li>Tara Factory</li>
+                            <li>Abandoned Factory</li>
+                            <li>Warehouses</li>
+                            <li>Small Airfield Factory</li>
+                            <li>Sebjan Uranium Mine</li>
+                            <li>Vorkuta</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="location-badge">Tara Factory</span>
+                        <span class="location-badge">Abandoned Factory</span>
+                        <span class="location-badge">Warehouses</span>
+                        <span class="location-badge">Small Airfield Factory</span>
+                        <span class="location-badge">Sebjan Uranium Mine</span>
+                        <span class="location-badge">Vorkuta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK REFERENCE TABLE -->
+        <div class="info-card">
+            <h2><span class="emoji">📋</span> QUICK REFERENCE</h2>
+            
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ff4444;">
+                        <th style="padding: 1rem; text-align: left;">Crate Type</th>
+                        <th style="padding: 1rem; text-align: left;">Key/Tool</th>
+                        <th style="padding: 1rem; text-align: left;">Locations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">🟢 Green Military</td>
+                        <td style="padding: 1rem;">Green Key</td>
+                        <td style="padding: 1rem;">8 locations (TF Bering, SKAT, etc.)</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">🔵 Blue Chest</td>
+                        <td style="padding: 1rem;">Blue Keycard</td>
+                        <td style="padding: 1rem;">Contaminated Zone</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,68,68,0.3);">
+                        <td style="padding: 1rem;">⚫ Gauss Chest</td>
+                        <td style="padding: 1rem;">Black Keycard</td>
+                        <td style="padding: 1rem;">Special Gauss Locations</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem;">📦 Cargo Crate</td>
+                        <td style="padding: 1rem;">Crowbar/Lockpick/Sledgehammer</td>
+                        <td style="padding: 1rem;">6 locations (Factories, Mines)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact</a> | <a href="#">Staff</a></p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>

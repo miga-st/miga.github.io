@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATHPROOF - Raid Rules & Guide</title>
+    <style>
+        /* GENERAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1e2b 0%, #2d1f2c 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* HERO HEADER */
+        .hero-small {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid #ff4444;
+        }
+
+        .hero-small h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff4444, #ff8888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+
+        .hero-small p {
+            font-size: 1.2rem;
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION MENU */
+        nav {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ff4444;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .hero-small h1 .emoji {
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: initial !important;
+            background-clip: unset !important;
+            color: inherit !important;
+            display: inline-block;
+            font-size: inherit;
+            line-height: 1;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #ff4444;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,68,68,0.3);
+            border-color: #fff;
+        }
+
+        .nav-item.active {
+            background: #ff4444;
+            border-color: #fff;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 2.5rem;
+            color: #ff4444;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 1rem;
+        }
+
+        /* INFO CARDS */
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,68,68,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .info-card h2 {
+            color: #ff4444;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card h3 {
+            color: #ff8888;
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        /* RULE CARD */
+        .rule-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff4444;
+        }
+
+        .rule-card h4 {
+            color: #ff4444;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rule-card p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .rule-card ul {
+            margin-left: 1.5rem;
+            color: #aaa;
+        }
+
+        .rule-card li {
+            margin: 0.3rem 0;
+        }
+
+        .highlight {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        /* RAID TABLE */
+        .raid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .raid-table th {
+            background: #ff4444;
+            color: black;
+            font-weight: bold;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .raid-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,68,68,0.3);
+        }
+
+        .raid-table tr:hover {
+            background: rgba(255,68,68,0.1);
+        }
+
+        /* INFO BANNER */
+        .info-banner {
+            background: rgba(255,68,68,0.2);
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .info-banner p {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .warning-banner {
+            background: rgba(255,0,0,0.1);
+            border: 2px solid #ff0000;
+        }
+
+        /* TIMING CARD */
+        .timing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .timing-item {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .timing-item .day {
+            color: #ff4444;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .timing-item .time {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        /* BACK BUTTON */
+        .back-button {
+            display: inline-block;
+            background: #ff4444;
+            color: black;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #ff6666;
+            transform: translateX(-5px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #ff4444;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        footer a {
+            color: #ff4444;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-small h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-item {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .raid-table {
+                font-size: 0.9rem;
+            }
+            
+            .raid-table th, .raid-table td {
+                padding: 0.5rem;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="hero-small">
+        
+        <h1>
+            <span class="emoji">💣</span>
+            <span class="text-gradient">RAID RULES & GUIDE</span>
+
+        </h1>
+        <p>DEATHPROOF - Raiding regulations</p>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-item">🏠 HOME</a>
+            <a href="basebuilding.html" class="nav-item">🏗️ BASEBUILDING</a>
+            <a href="raid.html" class="nav-item active">💣 RAID</a>
+            <a href="loot-crates.html" class="nav-item">📦 LOOT CRATES</a>
+            <a href="bunker.html" class="nav-item">☢️ BUNKER</a>
+            <a href="vehicles.html" class="nav-item">🚁 VEHICLES</a>
+            <a href="events.html" class="nav-item">📢 EVENTS</a>
+            <a href="party-territory.html" class="nav-item">🤝 PARTY/TERRITORY</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- BACK BUTTON -->
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+
+        <h1 class="section-title">💣 RAID RULES - DEATHPROOF</h1>
+
+        <!-- RAID OVERVIEW -->
+        <div class="info-card">
+            <h2>🎯 RAID OVERVIEW</h2>
+            <div class="timing-grid">
+                <div class="timing-item">
+                    <div class="day">SOFT RAID</div>
+                    <div class="time">24/7</div>
+                    <p>Raiding without exploding doors</p>
+                </div>
+                <div class="timing-item">
+                    <div class="day">C4 RAID</div>
+                    <div class="time">WEEKENDS ONLY</div>
+                    <p>Friday 22:59 - Sunday 22:59</p>
+                </div>
+                <div class="timing-item">
+                    <div class="day">FIRST WIPE WEEK</div>
+                    <div class="time">C4 RAID OFF</div>
+                    <p>No explosives allowed</p>
+                </div>
+                <div class="timing-item">
+                    <div class="day">LAST WIPE WEEK</div>
+                    <div class="time">C4 RAID 24/7</div>
+                    <p>Full raiding all week</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- C4 RAID SECTION -->
+        <div class="info-card">
+            <h2>💥 C4 RAID RULES</h2>
+            
+            <div class="rule-card">
+                <h4>⏰ C4 Raid Schedule</h4>
+                <p><span class="highlight">Starts:</span> Friday 22:59 server time</p>
+                <p><span class="highlight">Ends:</span> Sunday 22:59 server time</p>
+                <p><span class="highlight">First wipe week:</span> C4 Raid is turned OFF</p>
+                <p><span class="highlight">Last wipe week:</span> C4 Raid is 24/7</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>🧨 C4 Placement Rules</h4>
+                <p>✅ C4 Raid allowed only on weekends (except first/last wipe week)</p>
+                <p>✅ C4 can be placed on <span class="highlight">doors, gates, and hatches</span></p>
+                <p>⚠️ <span class="highlight">RAID BREACHING CHARGES ONLY ON DOORS</span></p>
+            </div>
+        </div>
+
+        <!-- TIER SYSTEM -->
+        <div class="info-card">
+            <h2>📊 RAID BREACHING CHARGES - TIER SYSTEM</h2>
+            
+            <table class="raid-table">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Handmade Explosives</th>
+                        <th>Heavy Explosives</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tier 1</strong></td>
+                        <td>2 handmade</td>
+                        <td>1 heavy explosive</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tier 2</strong></td>
+                        <td>4 handmade</td>
+                        <td>2 heavy explosives</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tier 3</strong></td>
+                        <td>6 handmade</td>
+                        <td>3 heavy explosives</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-banner info-banner">
+                <p>⚠️ <strong>IMPORTANT:</strong> Your frame's and door's tier MUST match!</p>
+                <p>If tiers don't match, it would take less C4 to raid it.</p>
+            </div>
+        </div>
+
+        <!-- SERVER RESTART RULE -->
+        <div class="info-card">
+            <h2>🔄 SERVER RESTART RULE</h2>
+            <div class="rule-card">
+                <h4>⚠️ CRITICAL RULE</h4>
+                <p><span class="highlight">Charges placed before server restart wouldn't count if door wasn't completely destroyed!</span></p>
+                <p>If you place C4 and the server restarts before the door is destroyed, the charges are lost and the door remains intact.</p>
+            </div>
+        </div>
+
+        <!-- SOFT RAID SECTION -->
+        <div class="info-card">
+            <h2>🔨 SOFT RAIDING (24/7)</h2>
+            
+            <div class="rule-card">
+                <h4>✅ Soft Raiding allowed 24/7</h4>
+                <p>Soft raid means raiding <span class="highlight">WITHOUT exploding doors</span></p>
+                <p><span class="highlight">Allowed methods:</span></p>
+                <ul>
+                    <li>Boosting (with players or vehicles)</li>
+                    <li>Open windows/doors (if base owner left them open)</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <h4>🔒 Safes and Lockers</h4>
+                <p>You can raid <span class="highlight">Safes and Lockers using Hacksaw</span></p>
+                <p>This counts as soft raid and is allowed 24/7</p>
+            </div>
+        </div>
+
+        <!-- BOOSTING RULES -->
+        <div class="info-card">
+            <h2>🦘 BOOSTING RULES</h2>
+            
+            <div class="rule-card">
+                <h4>❌ NOT ALLOWED</h4>
+                <p>You <span class="highlight">cannot use any items for boosting</span></p>
+                <p>Items like fences, walls, or buildables cannot be used to boost</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>✅ ALLOWED</h4>
+                <p>Boosting with <span class="highlight">players or vehicles</span> (except helicopter) is allowed</p>
+                <p><span class="highlight">Player boost rules:</span></p>
+                <ul>
+                    <li>Maximum 2 players boosting (one player jumps on head of another)</li>
+                    <li>May be combined with one vehicle</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HELICOPTER RULES -->
+        <div class="info-card">
+            <h2>🚁 HELICOPTER RULES</h2>
+            
+            <div class="rule-card">
+                <h4>⛔ HELICOPTER RESTRICTIONS</h4>
+                <p><span class="highlight">You are not allowed to exit or jump off helicopter inside an enemy base radius</span></p>
+                <p>This applies EVEN IF the base is raided or abandoned</p>
+                <p>As protection, leaving helicopter in enemy base will <span class="highlight">teleport you outside</span></p>
+            </div>
+        </div>
+
+        <!-- ACTIVE RAID RULES -->
+        <div class="info-card">
+            <h2>⚔️ ACTIVE RAID RULES</h2>
+            
+            <div class="rule-card">
+                <h4>⏱️ Active Raid Definition</h4>
+                <p>An active raid lasts <span class="highlight">1.5 hours after the last explosive was placed</span></p>
+            </div>
+
+            <div class="rule-card">
+                <h4>🚫 During Active Raid</h4>
+                <p>It is <span class="highlight">impossible to build/dismantle/set codelocks</span> during an active raid</p>
+            </div>
+
+            <div class="rule-card">
+                <h4>💀 Logged Off Players</h4>
+                <p>Base members who logged off during an active raid will have their characters' loot dropped on ground in temporary storage</p>
+            </div>
+        </div>
+
+        <!-- CRAFTING GUIDE -->
+        <div class="info-card">
+            <h2>📝 CRAFTING GUIDE</h2>
+            
+            <div class="rule-card">
+                <h4>🧪 Handmade Explosives</h4>
+                <p><span class="highlight">Materials needed:</span></p>
+                <ul>
+                    <li>1x Gunpowder</li>
+                    <li>1x Metal Wire</li>
+                    <li>1x Duct Tape</li>
+                    <li>1x Electronic Repair Kit</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <h4>💣 Heavy Explosives</h4>
+                <p><span class="highlight">Materials needed:</span></p>
+                <ul>
+                    <li>3x Handmade Explosives</li>
+                    <li>1x Plastic Explosive</li>
+                    <li>1x Blasting Cap</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SUMMARY TABLE -->
+        <div class="info-card">
+            <h2>📋 RAID RULES SUMMARY</h2>
+            
+            <table class="raid-table">
+                <thead>
+                    <tr>
+                        <th>Raid Type</th>
+                        <th>Availability</th>
+                        <th>Methods Allowed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Soft Raid</strong></td>
+                        <td>24/7</td>
+                        <td>Boosting, open doors/windows, hacksaw on safes/lockers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C4 Raid</strong></td>
+                        <td>Weekends (Fri 22:59 - Sun 22:59)</td>
+                        <td>Explosives on doors, gates, hatches</td>
+                    </tr>
+                    <tr>
+                        <td><strong>First Wipe Week</strong></td>
+                        <td>C4 Raid OFF</td>
+                        <td>Soft raid only</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Last Wipe Week</strong></td>
+                        <td>C4 Raid 24/7</td>
+                        <td>All raid methods</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BACK BUTTON -->
+        <a href="index.html" class="back-button">← BACK TO HOME</a>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 DEATHPROOF - DayZ Server. All rights reserved.</p>
+        <p>
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="#">Contact</a> | 
+            <a href="#">Staff</a>
+        </p>
+        <p>Made for the DEATHPROOF community 💀</p>
+    </footer>
+</body>
+</html>
